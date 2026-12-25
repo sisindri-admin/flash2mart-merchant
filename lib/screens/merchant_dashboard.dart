@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import '../services/app_update_service.dart';
 import '../services/permission_service.dart';
 import '../services/order_sound_service.dart';
 
@@ -49,8 +50,9 @@ class _MerchantDashboardState extends State<MerchantDashboard> {
     _saveMerchantFcmToken();
 
     // Foreground Task & Notification Permission check
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      OverlayPermissionHandler.checkAndRequestOverlayPermission(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await AppUpdateService.checkForUpdate(context);
+      if (mounted) OverlayPermissionHandler.checkAndRequestOverlayPermission(context);
     });
   }
 
